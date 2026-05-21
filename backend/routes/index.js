@@ -1,0 +1,1 @@
+const r=require('express').Router(); r.use('/auth',require('./auth')); r.use('/products',require('./productos')); r.use('/orders',require('./ordenes')); r.use('/promotions',require('./promociones')); r.use('/users',require('./usuarios')); module.exports=r;

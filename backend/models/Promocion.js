@@ -1,0 +1,2 @@
+const {DataTypes}=require('sequelize'); const {sequelize}=require('../config/database');
+module.exports=sequelize.define('Promocion',{id:{type:DataTypes.UUID,defaultValue:DataTypes.UUIDV4,primaryKey:true},nombre:{type:DataTypes.STRING(200),allowNull:false},descripcion:DataTypes.TEXT,tipo:{type:DataTypes.ENUM('2x1','porcentaje','monto_fijo'),allowNull:false},valor:{type:DataTypes.DECIMAL(10,2),allowNull:false},fecha_inicio:DataTypes.DATE,fecha_fin:DataTypes.DATE,activa:{type:DataTypes.BOOLEAN,defaultValue:true},imagen:DataTypes.STRING(500)},{tableName:'promociones'});

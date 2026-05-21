@@ -1,0 +1,2 @@
+const {DataTypes}=require('sequelize'); const {sequelize}=require('../config/database');
+module.exports=sequelize.define('Ingrediente',{id:{type:DataTypes.INTEGER,autoIncrement:true,primaryKey:true},nombre:{type:DataTypes.STRING(100),allowNull:false,unique:true},tipo:{type:DataTypes.ENUM('hotdog','hamburguesa','global'),allowNull:false},precio_extra:{type:DataTypes.DECIMAL(10,2),defaultValue:0},disponible:{type:DataTypes.BOOLEAN,defaultValue:true}},{tableName:'ingredientes',timestamps:false});

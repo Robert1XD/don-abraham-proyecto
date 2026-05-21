@@ -1,0 +1,1 @@
+require('dotenv').config();require('../models');const {sequelize}=require('../config/database');sequelize.sync({alter:true}).then(()=>{console.log('✅ DB sincronizada');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)});

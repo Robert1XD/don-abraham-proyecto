@@ -1,0 +1,2 @@
+const {DataTypes}=require('sequelize'); const {sequelize}=require('../config/database');
+module.exports=sequelize.define('Producto',{id:{type:DataTypes.UUID,defaultValue:DataTypes.UUIDV4,primaryKey:true},nombre:{type:DataTypes.STRING(200),allowNull:false},descripcion:DataTypes.TEXT,categoria_id:{type:DataTypes.INTEGER,allowNull:false},precio:{type:DataTypes.DECIMAL(10,2),allowNull:false},imagen:DataTypes.STRING(500),disponible:{type:DataTypes.BOOLEAN,defaultValue:true},destacado:{type:DataTypes.BOOLEAN,defaultValue:false}},{tableName:'productos'});

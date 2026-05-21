@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Don Abraham</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🍔</span>
+
+                <span>
+                    <span class="logo-name">DON ABRAHAM</span>
+                    <span class="logo-sub">Champotón</span>
+                </span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li>
+                    <a class="nav-link active" href="#inicio">Inicio</a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="#catalogo">Menú</a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="#ubicacion">Ubicación</a>
+                </li>
+
+                <li>
+                    <a class="nav-link nav-auth" id="navAuthLink" href="login.html">
+                        Iniciar Sesión
+                    </a>
+                </li>
+
+                <li id="navAdminLink" style="display:none">
+                    <a class="nav-link" href="admin.html">Admin</a>
+                </li>
+            </ul>
+
+            <button class="cart-btn" id="cartBtn">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+
+        <div>
+            <div class="hero-badge">
+                🌟 20 años de sabor
+            </div>
+
+            <h1 class="hero-title">
+                El Mejor
+                <span class="title-highlight">Sabor</span>
+                de Champotón
+            </h1>
+
+            <p class="hero-desc">
+                Hamburguesas y hot dogs artesanales.
+                Calle 31 entre 18 y 20, Champotón, Campeche.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#catalogo">
+                    Ver menú
+                </a>
+
+                <a class="btn btn-outline" href="#ubicacion">
+                    Ubicación
+                </a>
+            </div>
+        </div>
+
+        <div class="burger-card">
+            <div class="burger-emoji">🍔</div>
+
+            <div class="burger-label">
+                Hamburguesa Don Abraham
+            </div>
+
+            <div class="burger-price">$120</div>
+        </div>
+
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="categories-bar">
+
+        <div class="container">
+
+            <div class="cat-tabs" id="catTabs">
+
+                <button class="cat-tab active" data-cat="all">
+                    Todo
+                </button>
+
+                <button class="cat-tab" data-cat="1">
+                    🍔 Hamburguesas
+                </button>
+
+                <button class="cat-tab" data-cat="2">
+                    🌭 Hot Dogs
+                </button>
+
+                <button class="cat-tab" data-cat="3">
+                    🍟 Extras
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CATALOGO -->
+    <section id="catalogo">
+
+        <div class="container">
+
+            <div class="section-header">
+                <h2 class="section-title">
+                    Nuestro
+                    <span class="text-gold">Menú</span>
+                </h2>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROMOCIONES -->
+    <section id="promociones">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Promociones
+            </h2>
+
+            <div class="promos-grid" id="promosGrid"></div>
+
+        </div>
+
+    </section>
+
+    <!-- UBICACION -->
+    <section id="ubicacion">
+
+        <div class="container ubicacion-layout">
+
+            <div>
+
+                <h2 class="section-title">
+                    Ubicación
+                </h2>
+
+                <div class="info-card">
+                    <span class="info-icon">📍</span>
+
+                    <p>
+                        Calle 31 entre 18 y 20,
+                        Champotón, Campeche
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="map" class="leaflet-map"></div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <div class="footer-logo">
+                    🍔 DON ABRAHAM
+                </div>
+
+                <p>20 años de sabor.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- CARRITO -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+            <h3>Tu pedido</h3>
+
+            <button class="cart-close" id="cartClose">
+                x
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-footer" id="cartFooter" style="display:none">
+
+            <div class="cart-subtotal">
+                <span>Total</span>
+                <span id="cartSubtotal"></span>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="checkoutBtn">
+                Realizar pedido
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MODAL PERSONALIZAR -->
+    <div class="modal-overlay" id="customizeOverlay" style="display:none">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <h3 id="modalProductName"></h3>
+
+                <button id="modalClose" class="modal-close">
+                    x
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div>
+                    <span id="modalEmoji"></span>
+                    <b id="modalPrice"></b>
+                </div>
+
+                <div id="ingredientesSection"></div>
+
+                <div class="qty-control">
+                    <button id="qtyMinus" class="qty-btn">-</button>
+
+                    <span id="qtyValue">1</span>
+
+                    <button id="qtyPlus" class="qty-btn">+</button>
+                </div>
+
+                <textarea
+                    class="form-input"
+                    id="itemNotas"
+                    placeholder="Notas">
+                </textarea>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-full" id="addToCartBtn">
+                    Agregar
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL CHECKOUT -->
+    <div class="modal-overlay" id="checkoutOverlay" style="display:none">
+
+        <div class="modal modal-lg">
+
+            <div class="modal-header">
+                <h3>Checkout</h3>
+
+                <button id="checkoutClose" class="modal-close">
+                    x
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div id="checkoutItems"></div>
+
+                <h3>
+                    Total:
+                    <span id="checkoutTotal"></span>
+                </h3>
+
+                <label>
+                    <input
+                        name="tipoEntrega"
+                        type="radio"
+                        value="local"
+                        checked>
+
+                    Recoger
+                </label>
+
+                <label>
+                    <input
+                        name="tipoEntrega"
+                        type="radio"
+                        value="domicilio">
+
+                    Domicilio
+                </label>
+
+                <div id="domicilioSection" style="display:none">
+
+                    <input
+                        class="form-input"
+                        id="direccion"
+                        placeholder="Dirección">
+
+                    <div id="mapCheckout" class="leaflet-map-sm"></div>
+
+                </div>
+
+                <label>
+                    <input
+                        name="metodoPago"
+                        type="radio"
+                        value="efectivo"
+                        checked>
+
+                    Efectivo
+                </label>
+
+                <label>
+                    <input
+                        name="metodoPago"
+                        type="radio"
+                        value="transferencia">
+
+                    Transferencia
+                </label>
+
+                <textarea
+                    id="orderNotas"
+                    class="form-input"
+                    placeholder="Notas">
+                </textarea>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="submitOrderBtn">
+                    Confirmar
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL TICKET -->
+    <div class="modal-overlay" id="ticketOverlay" style="display:none">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <h3>Pedido confirmado</h3>
+            </div>
+
+            <div class="modal-body ticket-body" id="ticketBody"></div>
+
+            <div class="modal-footer">
+                <button id="ticketClose" class="btn btn-primary">
+                    Aceptar
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/checkout.js"></script>
+    <script src="../js/map.js"></script>
+    <script src="../js/main.js"></script>
+
+</body>
+
+</html>

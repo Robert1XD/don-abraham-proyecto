@@ -1,0 +1,2 @@
+const express=require('express'),{body}=require('express-validator'),r=express.Router(),c=require('../controllers/ordenesController'),{autenticar,autorizar}=require('../middlewares/auth');
+r.post('/',autenticar,[body('items').isArray({min:1}),body('tipo_entrega').isIn(['local','domicilio']),body('metodo_pago').isIn(['efectivo','transferencia','debito','credito'])],c.crearOrden);r.get('/',autenticar,c.obtenerOrdenes);r.get('/:id',autenticar,c.obtenerOrden);r.patch('/:id/status',autenticar,autorizar('admin'),c.cambiarEstado);module.exports=r;

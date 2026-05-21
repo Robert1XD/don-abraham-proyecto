@@ -1,0 +1,8 @@
+const nodemailer=require('nodemailer');
+function transporter(){if(!process.env.MAIL_HOST||!process.env.MAIL_USER||!process.env.MAIL_PASS)return null; return nodemailer.createTransport({host:process.env.MAIL_HOST,port:Number(process.env.MAIL_PORT||587),secure:false,auth:{user:process.env.MAIL_USER,pass:process.env.MAIL_PASS}})}
+const plantilla=c=>`<div style="font-family:Arial;background:#f5f5f5;padding:20px"><div style="max-width:600px;margin:auto;background:#fff;border-radius:12px;overflow:hidden"><div style="background:#C8992A;padding:22px;text-align:center"><h1>🍔 DON ABRAHAM</h1><p>Champotón, Campeche</p></div><div style="padding:22px">${c}</div></div></div>`;
+async function enviar(opts){const t=transporter(); if(!t){console.log('Email omitido: configura .env');return;} await t.sendMail({from:process.env.MAIL_FROM||process.env.MAIL_USER,...opts});}
+async function enviarConfirmacionOrden(o,u){await enviar({to:u.email,subject:`Orden #${o.numero_orden} confirmada`,html:plantilla(`<h2>Gracias ${u.nombre_completo}</h2><p>Estado: ${o.estado}</p><h1>#${o.numero_orden}</h1><p>Total: $${Number(o.total).toFixed(2)}</p>`)});} 
+async function enviarOrdenLista(o,u){await enviar({to:u.email,subject:`Tu orden #${o.numero_orden} está lista`,html:plantilla(`<h2>Tu orden está lista</h2><h1>#${o.numero_orden}</h1>`)});} 
+async function enviarRecuperacionPassword(u,token){const url=`${process.env.FRONTEND_URL}/frontend/html/reset-password.html?token=${token}`; await enviar({to:u.email,subject:'Recuperar contraseña',html:plantilla(`<a href="${url}">Restablecer contraseña</a>`)});} 
+module.exports={enviarConfirmacionOrden,enviarOrdenLista,enviarRecuperacionPassword};
